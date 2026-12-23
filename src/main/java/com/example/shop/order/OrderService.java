@@ -12,6 +12,7 @@ import com.example.shop.product.Product;
 import com.example.shop.product.ProductRepository;
 
 // 주문 서비스. 회원 확인 → 상품 확인 → 재고 차감 → 주문 저장
+@Transactional(readOnly = true)
 @Service
 @RequiredArgsConstructor
 public class OrderService {
@@ -27,7 +28,8 @@ public class OrderService {
     //   ③ simulateProcessingTime() 을 부른다 (아래에 미리 만들어 둔 메서드)
     //   ④ 상품의 재고를 줄인다
     //   ⑤ 주문을 저장하고 OrderResponse로 돌려준다
-    //   회원 확인부터 주문 저장까지가 한 트랜잭션으로 묶여야 한다
+    //   회원 확인부터 주문 저장까지가 한 트랜잭션으로 묶여야 한다\
+    @Transactional
     public OrderResponse create(OrderRequest request){
         Member member = memberRepository.findById(request.memberId())
                 .orElseThrow(() -> new NotFoundException("회원이 없습니다"));
