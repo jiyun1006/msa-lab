@@ -1,15 +1,12 @@
 package com.example.shop.order;
 
-import com.example.shop.member.Member;
-import com.example.shop.product.Product;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import lombok.AccessLevel;
@@ -27,12 +24,11 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    Column(name = "member_id", nullable = false)
-    private Member member;
+    @Column(name = "member_id", nullable = false)
+    private Long memberId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "product_id", nullable = false)
-    private Product product;
+    @Column(name = "product_id", nullable = false)
+    private Long productId;
 
     @Column(nullable = false)
     private int quantity;
@@ -43,12 +39,11 @@ public class Order {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    public static Order of(Member member, Product product, int quantity) {
+    public static Order of(Long memberId, Long productId, int quantity, int totalPrice) {
         Order order = new Order();
-        order.member = member;
-        order.product = product;
+        order.memberId = memberId;
+        order.productId = productId;
         order.quantity = quantity;
-        order.totalPrice = product.getPrice() * quantity;
         order.createdAt = LocalDateTime.now();
         return order;
     }

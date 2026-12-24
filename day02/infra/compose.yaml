@@ -10,14 +10,14 @@ services:
     environment:
       MARIADB_ROOT_PASSWORD: root1234
     volumes:
-      - ./mariadb/shop:/docker-entrypoint-initdb.d   # 처음 뜰 때 이 폴더의 SQL 을 한 번 실행한다
+      - ./mariadb/shop:/docker-entrypoint-initdb.d # 처음 뜰 때 이 폴더의 SQL 을 한 번 실행한다
       - shop-db-data:/var/lib/mysql
-    healthcheck:                                     # 접속을 받을 수 있게 되면 healthy
+    healthcheck: # 접속을 받을 수 있게 되면 healthy
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s
       retries: 20
-    cpus: 1.0                                        # CPU 한 개까지만 쓴다
-    mem_limit: 512m                                  # 메모리 512MB 까지만 쓴다
+    cpus: 1.0 # CPU 한 개까지만 쓴다
+    mem_limit: 512m # 메모리 512MB 까지만 쓴다
 
   # 주문 서비스의 DB 서버 (실습 A-4 부터 쓴다)
   order-db:
@@ -40,13 +40,17 @@ services:
     build: ../shop-monolith
     ports: ["8080:8080"]
     depends_on:
-      shop-db: { condition: service_healthy }        # DB 가 healthy 가 된 뒤에 뜬다
+      shop-db: { condition: service_healthy } # DB 가 healthy 가 된 뒤에 뜬다
     cpus: 1.0
     mem_limit: 768m
 
   # TODO 2-6. (실습 A-2) order-service 를 더한다. shop-monolith 블록을 복사해서
   #   이름 order-service, build ../order-service, 포트 8081, depends_on 은 shop-db
-
+  order-service:
+    build: ../order-service
+    ports: ["8081:8081"]
+    depends_on:
+      order-db: { condition: service_healthy }
   # TODO B3-2. (실습 B-2) order-service-2 를 더한다. order-service 블록을 복사해서
   #   이름 order-service-2, 포트 8082, environment 에 SERVER_PORT: 8082
 

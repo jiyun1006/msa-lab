@@ -24,11 +24,12 @@ public class MemberController {
     public MemberResponse join(@Valid @RequestBody MemberRequest req) {
         return memberService.join(req);
     }
-
+    
     @GetMapping("/{id}")
     public MemberResponse get(@PathVariable Long id) {
         return memberService.get(id);
     }
 
     // TODO B2-5-2. (실습 B-1) GET /members/{id}/orders 를 만든다. memberService.orders(id) 를 돌려준다
+
 }

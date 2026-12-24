@@ -30,4 +30,11 @@ public class ProductService {
         Product product = Product.of(req.name(), req.price(), req.stock(), req.origin());
         return ProductResponse.from(productRepository.save(product));
     }
+
+    @Transactional
+    public ProductResponse decrease(Long id, int quantity){
+        Product product = productRepository.findById(id).orElseThrow(() -> new NotFoundException("상품이 없습니다"));
+        product.decreaseStock(quantity);
+        return ProductResponse.from(product);
+    }
 }
